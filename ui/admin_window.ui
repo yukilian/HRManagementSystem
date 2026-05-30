@@ -6,20 +6,197 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1000</width>
-    <height>680</height>
+    <width>569</width>
+    <height>407</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>人事管理系统 - 管理员</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow {
+    background-color: #f0f4f8;
+}
+#centralwidget {
+    background-color: #f0f4f8;
+}
+
+QStackedWidget#stackedWidget {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+QLabel#welcome_label {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e3a8a;
+    padding: 15px 0px;
+}
+
+QLabel#label_dept_title, QLabel#label_emp_title, QLabel#label_salary_title, QLabel#label_att_title {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e3a8a;
+    padding-bottom: 5px;
+}
+
+QLabel {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #475569;
+}
+
+QPushButton#btn_dept, QPushButton#btn_emp, QPushButton#btn_salary, QPushButton#btn_attendance, QPushButton#btn_logout {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+QPushButton#btn_dept:hover, QPushButton#btn_emp:hover, QPushButton#btn_salary:hover, QPushButton#btn_attendance:hover {
+    background-color: #e2e8f0;
+    color: #1e3a8a;
+}
+QPushButton#btn_dept:pressed, QPushButton#btn_emp:pressed, QPushButton#btn_salary:pressed, QPushButton#btn_attendance:pressed {
+    background-color: #cbd5e1;
+}
+
+QPushButton#btn_logout {
+    color: #ef4444;
+}
+QPushButton#btn_logout:hover {
+    background-color: #fee2e2;
+}
+QPushButton#btn_logout:pressed {
+    background-color: #fca5a5;
+}
+
+QPushButton#btn_add_dept, QPushButton#btn_add_emp, QPushButton#btn_add_salary, QPushButton#btn_add_att {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+}
+QPushButton#btn_add_dept:hover, QPushButton#btn_add_emp:hover, QPushButton#btn_add_salary:hover, QPushButton#btn_add_att:hover {
+    background-color: #2563eb;
+}
+QPushButton#btn_add_dept:pressed, QPushButton#btn_add_emp:pressed, QPushButton#btn_add_salary:pressed, QPushButton#btn_add_att:pressed {
+    background-color: #1d4ed8;
+}
+
+QPushButton#btn_emp_search, QPushButton#btn_emp_reset, QPushButton#btn_salary_search, QPushButton#btn_att_search {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 4px 14px;
+}
+QPushButton#btn_emp_search:hover, QPushButton#btn_emp_reset:hover, QPushButton#btn_salary_search:hover, QPushButton#btn_att_search:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+QLineEdit, QComboBox {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 12px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+}
+QLineEdit:hover, QComboBox:hover {
+    border-color: #93c5fd;
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 2px solid #3b82f6;
+    padding: 4px 11px;
+}
+
+QTableWidget {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    gridline-color: #f1f5f9;
+    font-family: 'Microsoft YaHei UI', sans-serif;
+    font-size: 13px;
+    color: #334155;
+}
+QTableWidget::item {
+    padding: 8px;
+}
+QTableWidget::item:selected {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+QHeaderView::section {
+    background-color: #f8fafc;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 13px;
+    border: none;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 6px;
+}
+
+QScrollBar:vertical {
+    border: none;
+    background: #f0f4f8;
+    width: 8px;
+    margin: 0px;
+}
+QScrollBar::handle:vertical {
+    background: #cbd5e1;
+    min-height: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #94a3b8;
+}</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="mainLayout">
     <property name="spacing">
-     <number>0</number>
+     <number>15</number>
+    </property>
+    <property name="leftMargin">
+     <number>15</number>
+    </property>
+    <property name="topMargin">
+     <number>15</number>
+    </property>
+    <property name="rightMargin">
+     <number>15</number>
+    </property>
+    <property name="bottomMargin">
+     <number>15</number>
     </property>
     <item>
      <layout class="QVBoxLayout" name="sidebarLayout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>10</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
       <item>
        <widget class="QLabel" name="welcome_label">
         <property name="text">
@@ -32,6 +209,12 @@
       </item>
       <item>
        <widget class="QPushButton" name="btn_dept">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
         <property name="text">
          <string>部门管理</string>
         </property>
@@ -39,6 +222,12 @@
       </item>
       <item>
        <widget class="QPushButton" name="btn_emp">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
         <property name="text">
          <string>职员管理</string>
         </property>
@@ -46,6 +235,12 @@
       </item>
       <item>
        <widget class="QPushButton" name="btn_salary">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
         <property name="text">
          <string>工资录入</string>
         </property>
@@ -53,6 +248,12 @@
       </item>
       <item>
        <widget class="QPushButton" name="btn_attendance">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
         <property name="text">
          <string>考勤管理</string>
         </property>
@@ -65,14 +266,20 @@
         </property>
         <property name="sizeHint" stdset="0">
          <size>
-          <width>0</width>
-          <height>0</height>
+          <width>20</width>
+          <height>40</height>
          </size>
         </property>
        </spacer>
       </item>
       <item>
        <widget class="QPushButton" name="btn_logout">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
         <property name="text">
          <string>退出登录</string>
         </property>
@@ -82,8 +289,26 @@
     </item>
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>1</number>
+      </property>
       <widget class="QWidget" name="page_dept">
        <layout class="QVBoxLayout" name="deptLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_dept_title">
           <property name="text">
@@ -92,10 +317,38 @@
          </widget>
         </item>
         <item>
-         <widget class="QTableWidget" name="dept_table"/>
+         <widget class="QTableWidget" name="dept_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="columnCount">
+           <number>3</number>
+          </property>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>60</number>
+          </attribute>
+          <column/>
+          <column/>
+          <column/>
+         </widget>
         </item>
         <item>
          <widget class="QPushButton" name="btn_add_dept">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>38</height>
+           </size>
+          </property>
           <property name="text">
            <string>+ 新增部门</string>
           </property>
@@ -105,6 +358,21 @@
       </widget>
       <widget class="QWidget" name="page_emp">
        <layout class="QVBoxLayout" name="empLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_emp_title">
           <property name="text">
@@ -113,9 +381,13 @@
          </widget>
         </item>
         <item>
-         <layout class="QHBoxLayout">
+         <layout class="QHBoxLayout" name="empSearchLayout">
           <item>
-           <widget class="QLineEdit" name="emp_search_input"/>
+           <widget class="QLineEdit" name="emp_search_input">
+            <property name="placeholderText">
+             <string>请输入姓名进行搜索...</string>
+            </property>
+           </widget>
           </item>
           <item>
            <widget class="QPushButton" name="btn_emp_search">
@@ -124,15 +396,87 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QPushButton" name="btn_emp_reset">
+            <property name="text">
+             <string>重置</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_emp">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
          </layout>
         </item>
         <item>
-         <widget class="QTableWidget" name="emp_table"/>
+         <widget class="QTableWidget" name="emp_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="columnCount">
+           <number>5</number>
+          </property>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>60</number>
+          </attribute>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_emp">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>38</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>+ 新增职员</string>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
       <widget class="QWidget" name="page_salary">
        <layout class="QVBoxLayout" name="salaryLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_salary_title">
           <property name="text">
@@ -141,12 +485,107 @@
          </widget>
         </item>
         <item>
-         <widget class="QTableWidget" name="salary_table"/>
+         <layout class="QHBoxLayout" name="salarySearchLayout">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_sal_kw">
+            <property name="text">
+             <string>姓名：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="salary_search_input">
+            <property name="placeholderText">
+             <string>请输入姓名...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_sal_month">
+            <property name="text">
+             <string>月份：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="salary_month_input">
+            <property name="placeholderText">
+             <string>如：202605</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_salary_search">
+            <property name="text">
+             <string>搜索</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="salary_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="columnCount">
+           <number>6</number>
+          </property>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>60</number>
+          </attribute>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_salary">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>38</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>+ 工资录入</string>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
       <widget class="QWidget" name="page_attendance">
        <layout class="QVBoxLayout" name="attendanceLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_att_title">
           <property name="text">
@@ -155,7 +594,89 @@
          </widget>
         </item>
         <item>
-         <widget class="QTableWidget" name="att_table"/>
+         <layout class="QHBoxLayout" name="attSearchLayout">
+          <item>
+           <widget class="QLineEdit" name="att_search_input">
+            <property name="placeholderText">
+             <string>请输入姓名...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="att_status_filter">
+            <item>
+             <property name="text">
+              <string>全部状态</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>待审核</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>已通过</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>已驳回</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_att_search">
+            <property name="text">
+             <string>搜索</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="att_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="columnCount">
+           <number>8</number>
+          </property>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>60</number>
+          </attribute>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_att">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>38</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>+ 新增考勤记录</string>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>

@@ -65,19 +65,22 @@ class LoginWindow(QMainWindow):
 
         is_dept_manager=(role=='普通职员')and(emp_id is not None)and(emp_id==manager_id)
 
-        self.close()
+        try:
+            if role=='管理员':
+                from windows.admin_window import AdminWindow
+                self._next=AdminWindow(emp_name)
+            elif is_dept_manager:
+                from windows.manager_window import ManagerWindow
+                self._next = ManagerWindow(emp_name, emp_id, dept_id)
+            else:
+                from windows.employee_window import EmployeeWindow
+                self._next = EmployeeWindow(emp_name, emp_id)
 
-        if role=='管理员':
-            from windows.admin_window import AdminWindow
-            self._next=AdminWindow(emp_name)
-        elif is_dept_manager:
-            from windows.manager_window import ManagerWindow
-            self._next = ManagerWindow(emp_name, emp_id, dept_id)
-        else:
-            from windows.employee_window import EmployeeWindow
-            self._next = EmployeeWindow(emp_name, emp_id)
-
-        self._next.show()
+            self._next.show()
+            self.close()
+        except Exception as e:
+            # 捕获初始化过程中的任何异常（如 UI 控件缺失），并弹窗提示
+            QMessageBox.critical(self, '界面加载失败', f'加载主界面时发生错误：\n{str(e)}')
 
     def open_forget_password(self):
         self._forget=ForgetPasswordWindow()

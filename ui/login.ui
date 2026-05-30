@@ -6,24 +6,142 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>300</height>
+    <width>420</width>
+    <height>410</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>人事管理系统 - 登录</string>
   </property>
+  <property name="styleSheet">
+   <string>#LoginWindow { 
+    background-color: #f0f4f8; 
+} 
+#centralwidget { 
+    background: #ffffff; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 16px; 
+} 
+#label_title { 
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif; 
+    font-size: 26px; 
+    font-weight: 700; 
+    color: #1e3a8a; 
+    background: transparent; 
+} 
+QLabel { 
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif; 
+    font-size: 14px; 
+    color: #475569; 
+    font-weight: 600; 
+} 
+QLineEdit { 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    padding: 0px 14px; 
+    background-color: #ffffff; 
+    color: #1e293b; 
+    font-size: 14px; 
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif; 
+} 
+QLineEdit:hover { 
+    border-color: #93c5fd; 
+} 
+QLineEdit:focus { 
+    border: 2px solid #3b82f6; 
+    background-color: #ffffff; 
+} 
+QPushButton#login_btn { 
+    background-color: #3b82f6; 
+    color: #ffffff; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    font-weight: 600; 
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif; 
+} 
+QPushButton#login_btn:hover { 
+    background-color: #2563eb; 
+} 
+QPushButton#login_btn:pressed { 
+    background-color: #1d4ed8; 
+} 
+QPushButton#forget_pass_btn { 
+    color: #94a3b8; 
+    font-size: 13px; 
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif; 
+    border: none; 
+    background: transparent; 
+} 
+QPushButton#forget_pass_btn:hover { 
+    color: #3b82f6; 
+    text-decoration: underline; 
+}</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>15</number>
+    </property>
+    <property name="leftMargin">
+     <number>45</number>
+    </property>
+    <property name="topMargin">
+     <number>35</number>
+    </property>
+    <property name="rightMargin">
+     <number>45</number>
+    </property>
+    <property name="bottomMargin">
+     <number>35</number>
+    </property>
+    <item>
+     <spacer name="topSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeType">
+       <enum>QSizePolicy::Expanding</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>20</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
     <item>
      <widget class="QLabel" name="label_title">
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:16pt; font-weight:600;&quot;&gt;人事管理系统&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>人事管理系统</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
       </property>
      </widget>
     </item>
     <item>
+     <spacer name="titleSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeType">
+       <enum>QSizePolicy::Fixed</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>20</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item>
      <layout class="QHBoxLayout" name="horizontalLayout_user">
+      <property name="spacing">
+       <number>15</number>
+      </property>
       <item>
        <widget class="QLabel" name="label_user">
         <property name="text">
@@ -33,6 +151,12 @@
       </item>
       <item>
        <widget class="QLineEdit" name="username_input">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>40</height>
+         </size>
+        </property>
         <property name="placeholderText">
          <string>请输入账号</string>
         </property>
@@ -42,6 +166,9 @@
     </item>
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_pass">
+      <property name="spacing">
+       <number>15</number>
+      </property>
       <item>
        <widget class="QLabel" name="label_pass">
         <property name="text">
@@ -51,6 +178,12 @@
       </item>
       <item>
        <widget class="QLineEdit" name="password_input">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>40</height>
+         </size>
+        </property>
         <property name="echoMode">
          <enum>QLineEdit::Password</enum>
         </property>
@@ -62,7 +195,29 @@
      </layout>
     </item>
     <item>
+     <spacer name="buttonSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeType">
+       <enum>QSizePolicy::Fixed</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>10</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item>
      <widget class="QPushButton" name="login_btn">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>42</height>
+       </size>
+      </property>
       <property name="text">
        <string>登录</string>
       </property>
@@ -70,6 +225,12 @@
     </item>
     <item>
      <widget class="QPushButton" name="forget_pass_btn">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>30</height>
+       </size>
+      </property>
       <property name="text">
        <string>忘记密码？</string>
       </property>
@@ -78,7 +239,25 @@
       </property>
      </widget>
     </item>
+    <item>
+     <spacer name="bottomSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeType">
+       <enum>QSizePolicy::Expanding</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>20</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
    </layout>
   </widget>
  </widget>
+ <resources/>
+ <connections/>
 </ui>

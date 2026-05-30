@@ -13,104 +13,299 @@
   <property name="windowTitle">
    <string>人事管理系统 - 个人中心</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow {
+    background-color: #f0f4f8;
+}
+#centralwidget {
+    background-color: #f0f4f8;
+}
+
+QStackedWidget#stackedWidget {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+QLabel#welcome_label {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e3a8a;
+    padding: 15px 0px;
+}
+
+QLabel#label_info_title, QLabel#label_salary_title,
+QLabel#label_att_title, QLabel#label_sec_title {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e3a8a;
+    padding-bottom: 5px;
+}
+
+QLabel {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #475569;
+}
+
+QGroupBox {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e3a8a;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+}
+
+QPushButton#btn_info, QPushButton#btn_salary, QPushButton#btn_attendance,
+QPushButton#btn_security, QPushButton#btn_logout {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    min-width: 160px;
+    min-height: 42px;
+}
+QPushButton#btn_info:hover, QPushButton#btn_salary:hover,
+QPushButton#btn_attendance:hover, QPushButton#btn_security:hover {
+    background-color: #e2e8f0;
+    color: #1e3a8a;
+}
+QPushButton#btn_info:pressed, QPushButton#btn_salary:pressed,
+QPushButton#btn_attendance:pressed, QPushButton#btn_security:pressed {
+    background-color: #cbd5e1;
+}
+
+QPushButton#btn_logout {
+    color: #ef4444;
+}
+QPushButton#btn_logout:hover {
+    background-color: #fee2e2;
+}
+QPushButton#btn_logout:pressed {
+    background-color: #fca5a5;
+}
+
+QPushButton#btn_edit_name, QPushButton#btn_edit_gender, QPushButton#btn_edit_birth,
+QPushButton#btn_edit_phone, QPushButton#btn_edit_addr,
+QPushButton#btn_change_pwd, QPushButton#btn_edit_security,
+QPushButton#btn_salary_filter, QPushButton#btn_export_salary, QPushButton#btn_print_salary {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 4px 14px;
+}
+QPushButton#btn_edit_name:hover, QPushButton#btn_edit_gender:hover,
+QPushButton#btn_edit_birth:hover, QPushButton#btn_edit_phone:hover,
+QPushButton#btn_edit_addr:hover, QPushButton#btn_change_pwd:hover,
+QPushButton#btn_edit_security:hover, QPushButton#btn_salary_filter:hover,
+QPushButton#btn_export_salary:hover, QPushButton#btn_print_salary:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+QLineEdit, QComboBox {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 12px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+}
+QLineEdit:hover, QComboBox:hover {
+    border-color: #93c5fd;
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 2px solid #3b82f6;
+    padding: 4px 11px;
+}
+
+QTableWidget {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    gridline-color: #f1f5f9;
+    font-family: 'Microsoft YaHei UI', sans-serif;
+    font-size: 13px;
+    color: #334155;
+}
+QTableWidget::item {
+    padding: 8px;
+}
+QTableWidget::item:selected {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+QHeaderView::section {
+    background-color: #f8fafc;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 13px;
+    border: none;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 6px;
+}
+
+QScrollBar:vertical {
+    border: none;
+    background: #f0f4f8;
+    width: 8px;
+    margin: 0px;
+}
+QScrollBar::handle:vertical {
+    background: #cbd5e1;
+    min-height: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #94a3b8;
+}
+   </string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="mainLayout">
     <property name="spacing">
-     <number>0</number>
+     <number>15</number>
     </property>
-    <property name="contentsMargins">
-     <number>0</number>
-     <number>0</number>
-     <number>0</number>
-     <number>0</number>
+    <property name="leftMargin">
+     <number>15</number>
+    </property>
+    <property name="topMargin">
+     <number>15</number>
+    </property>
+    <property name="rightMargin">
+     <number>15</number>
+    </property>
+    <property name="bottomMargin">
+     <number>15</number>
     </property>
 
     <!-- 左侧导航栏 -->
     <item>
-     <widget class="QWidget" name="sidebar">
-      <property name="minimumWidth">
-       <number>160</number>
+     <layout class="QVBoxLayout" name="sidebarLayout">
+      <property name="spacing">
+       <number>16</number>
       </property>
-      <property name="maximumWidth">
-       <number>160</number>
+      <property name="leftMargin">
+       <number>10</number>
       </property>
-      <layout class="QVBoxLayout" name="sidebarLayout">
-       <property name="contentsMargins">
-        <number>10</number>
-        <number>20</number>
-        <number>10</number>
-        <number>20</number>
-       </property>
-       <item>
-        <widget class="QLabel" name="welcome_label">
-         <property name="text">
-          <string>你好，职员</string>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignCenter</set>
-         </property>
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="spacer_top">
-         <property name="orientation">
-          <enum>Qt::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size><width>20</width><height>20</height></size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btn_info">
-         <property name="text">
-          <string>个人信息管理</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btn_salary">
-         <property name="text">
-          <string>个人工资管理</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btn_attendance">
-         <property name="text">
-          <string>个人考勤历史</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btn_security">
-         <property name="text">
-          <string>账号安全管理</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="spacer_bottom">
-         <property name="orientation">
-          <enum>Qt::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size><width>20</width><height>40</height></size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btn_logout">
-         <property name="text">
-          <string>退出登录</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="welcome_label">
+        <property name="text">
+         <string>你好，职员</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_info">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>个人信息管理</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_salary">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>个人工资管理</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_attendance">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>个人考勤历史</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_security">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>账号安全管理</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacer_bottom">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_logout">
+        <property name="minimumSize">
+         <size>
+          <width>160</width>
+          <height>42</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>退出登录</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </item>
 
     <!-- 右侧内容区 -->
@@ -120,6 +315,21 @@
       <!-- Page 0: 个人信息管理 -->
       <widget class="QWidget" name="page_info">
        <layout class="QVBoxLayout" name="infoLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_info_title">
           <property name="text">
@@ -127,207 +337,348 @@
           </property>
          </widget>
         </item>
-        <!-- 职员编号（只读，不可编辑） -->
         <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_empid">
-            <property name="text"><string>职员编号：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_empid">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-         </layout>
-        </item>
-        <!-- 姓名（可编辑） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_name">
-            <property name="text"><string>姓名：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_name">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QPushButton" name="btn_edit_name">
-            <property name="text"><string>编辑</string></property>
-            <property name="maximumWidth"><number>60</number></property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <!-- 性别（可编辑） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_gender">
-            <property name="text"><string>性别：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_gender">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QPushButton" name="btn_edit_gender">
-            <property name="text"><string>编辑</string></property>
-            <property name="maximumWidth"><number>60</number></property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <!-- 出生日期（可编辑） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_birth">
-            <property name="text"><string>出生日期：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_birth">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QPushButton" name="btn_edit_birth">
-            <property name="text"><string>编辑</string></property>
-            <property name="maximumWidth"><number>60</number></property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <!-- 所属部门（只读） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_dept">
-            <property name="text"><string>所属部门：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_dept">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-         </layout>
-        </item>
-        <!-- 电话（可编辑） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_phone">
-            <property name="text"><string>电话号码：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_phone">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QPushButton" name="btn_edit_phone">
-            <property name="text"><string>编辑</string></property>
-            <property name="maximumWidth"><number>60</number></property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <!-- 地址（可编辑） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_addr">
-            <property name="text"><string>家庭地址：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_addr">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QPushButton" name="btn_edit_addr">
-            <property name="text"><string>编辑</string></property>
-            <property name="maximumWidth"><number>60</number></property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <!-- 入职日期（只读） -->
-        <item>
-         <layout class="QHBoxLayout">
-          <item>
-           <widget class="QLabel" name="label_hire">
-            <property name="text"><string>入职日期：</string></property>
-            <property name="minimumWidth"><number>100</number></property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="value_hire">
-            <property name="text"><string>-</string></property>
-           </widget>
-          </item>
-          <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
-           </spacer>
-          </item>
-         </layout>
+         <widget class="QGroupBox" name="groupBox_basic">
+          <property name="title">
+           <string>基本身份资料</string>
+          </property>
+          <layout class="QVBoxLayout" name="basicLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="layout_empid">
+             <item>
+              <widget class="QLabel" name="label_empid">
+               <property name="text">
+                <string>职员编号：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_empid">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info1">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_name">
+             <item>
+              <widget class="QLabel" name="label_name">
+               <property name="text">
+                <string>姓名：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_name">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info2">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_edit_name">
+               <property name="text">
+                <string>编辑</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_gender">
+             <item>
+              <widget class="QLabel" name="label_gender">
+               <property name="text">
+                <string>性别：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_gender">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info3">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_edit_gender">
+               <property name="text">
+                <string>编辑</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_birth">
+             <item>
+              <widget class="QLabel" name="label_birth">
+               <property name="text">
+                <string>出生日期：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_birth">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info4">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_edit_birth">
+               <property name="text">
+                <string>编辑</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
         </item>
         <item>
-         <spacer>
-          <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <widget class="QGroupBox" name="groupBox_work">
+          <property name="title">
+           <string>工作与联系信息</string>
+          </property>
+          <layout class="QVBoxLayout" name="workLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="layout_dept">
+             <item>
+              <widget class="QLabel" name="label_dept">
+               <property name="text">
+                <string>所属部门：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_dept">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info5">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_phone">
+             <item>
+              <widget class="QLabel" name="label_phone">
+               <property name="text">
+                <string>电话号码：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_phone">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info6">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_edit_phone">
+               <property name="text">
+                <string>编辑</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_addr">
+             <item>
+              <widget class="QLabel" name="label_addr">
+               <property name="text">
+                <string>家庭地址：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_addr">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info7">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_edit_addr">
+               <property name="text">
+                <string>编辑</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layout_hire">
+             <item>
+              <widget class="QLabel" name="label_hire">
+               <property name="text">
+                <string>入职日期：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="value_hire">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_info8">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_info">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
          </spacer>
         </item>
        </layout>
@@ -336,85 +687,123 @@
       <!-- Page 1: 个人工资管理 -->
       <widget class="QWidget" name="page_salary">
        <layout class="QVBoxLayout" name="salaryLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_salary_title">
-          <property name="text"><string>个人工资管理</string></property>
+          <property name="text">
+           <string>个人工资管理</string>
+          </property>
          </widget>
         </item>
         <item>
          <layout class="QHBoxLayout">
+          <property name="spacing">
+           <number>8</number>
+          </property>
           <item>
            <widget class="QLabel" name="label_filter_month">
-            <property name="text"><string>月份筛选：</string></property>
+            <property name="text">
+             <string>月份筛选：</string>
+            </property>
            </widget>
           </item>
           <item>
            <widget class="QLineEdit" name="salary_month_filter">
-            <property name="placeholderText"><string>如：202605（留空显示全部）</string></property>
+            <property name="placeholderText">
+             <string>如：202605（留空显示全部）</string>
+            </property>
            </widget>
           </item>
           <item>
            <widget class="QPushButton" name="btn_salary_filter">
-            <property name="text"><string>查询</string></property>
+            <property name="text">
+             <string>查询</string>
+            </property>
            </widget>
           </item>
          </layout>
         </item>
         <item>
          <widget class="QTableWidget" name="salary_table">
-          <property name="columnCount">
-           <number>9</number>
-          </property>
-          <attribute name="horizontalHeaderLabel">
-           <string>月份</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>基本工资</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>津贴</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>税费</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>保险</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>公积金</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>其他扣款</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>实发工资</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>操作</string>
-          </attribute>
-          <property name="selectionBehavior">
-           <enum>QAbstractItemView::SelectRows</enum>
-          </property>
           <property name="editTriggers">
            <set>QAbstractItemView::NoEditTriggers</set>
           </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="columnCount">
+           <number>9</number>
+          </property>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>60</number>
+          </attribute>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
          </widget>
         </item>
         <item>
          <layout class="QHBoxLayout">
           <item>
-           <spacer>
-            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <spacer name="horizontalSpacer_salary">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
            </spacer>
           </item>
           <item>
            <widget class="QPushButton" name="btn_export_salary">
-            <property name="text"><string>导出 Excel</string></property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>导出 Excel</string>
+            </property>
            </widget>
           </item>
           <item>
            <widget class="QPushButton" name="btn_print_salary">
-            <property name="text"><string>打印工资表</string></property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>打印工资表</string>
+            </property>
            </widget>
           </item>
          </layout>
@@ -425,37 +814,50 @@
       <!-- Page 2: 个人考勤历史 -->
       <widget class="QWidget" name="page_attendance">
        <layout class="QVBoxLayout" name="attLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_att_title">
-          <property name="text"><string>个人考勤历史</string></property>
+          <property name="text">
+           <string>个人考勤历史</string>
+          </property>
          </widget>
         </item>
         <item>
          <widget class="QTableWidget" name="att_table">
-          <property name="columnCount">
-           <number>5</number>
-          </property>
-          <attribute name="horizontalHeaderLabel">
-           <string>日期</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>考勤类型</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>签到时间</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>签退时间</string>
-          </attribute>
-          <attribute name="horizontalHeaderLabel">
-           <string>审核状态</string>
-          </attribute>
-          <property name="selectionBehavior">
-           <enum>QAbstractItemView::SelectRows</enum>
-          </property>
           <property name="editTriggers">
            <set>QAbstractItemView::NoEditTriggers</set>
           </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="columnCount">
+           <number>5</number>
+          </property>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>60</number>
+          </attribute>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
+          <column/>
          </widget>
         </item>
        </layout>
@@ -464,28 +866,57 @@
       <!-- Page 3: 账号安全管理 -->
       <widget class="QWidget" name="page_security">
        <layout class="QVBoxLayout" name="secLayout">
+        <property name="spacing">
+         <number>15</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
         <item>
          <widget class="QLabel" name="label_sec_title">
-          <property name="text"><string>账号安全管理</string></property>
+          <property name="text">
+           <string>账号安全管理</string>
+          </property>
          </widget>
         </item>
-        <!-- 密码修改 -->
         <item>
          <widget class="QGroupBox" name="groupBox_pwd">
-          <property name="title"><string>密码修改</string></property>
+          <property name="title">
+           <string>密码修改</string>
+          </property>
           <layout class="QVBoxLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
            <item>
             <layout class="QHBoxLayout">
              <item>
-              <widget class="QLabel">
-               <property name="text"><string>当前密码：</string></property>
-               <property name="minimumWidth"><number>90</number></property>
+              <widget class="QLabel" name="label_old_pwd">
+               <property name="text">
+                <string>当前密码：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
               </widget>
              </item>
              <item>
               <widget class="QLineEdit" name="old_pwd_input">
-               <property name="echoMode"><enum>QLineEdit::Password</enum></property>
-               <property name="placeholderText"><string>请输入当前密码</string></property>
+               <property name="echoMode">
+                <enum>QLineEdit::Password</enum>
+               </property>
+               <property name="placeholderText">
+                <string>请输入当前密码</string>
+               </property>
               </widget>
              </item>
             </layout>
@@ -493,15 +924,23 @@
            <item>
             <layout class="QHBoxLayout">
              <item>
-              <widget class="QLabel">
-               <property name="text"><string>新密码：</string></property>
-               <property name="minimumWidth"><number>90</number></property>
+              <widget class="QLabel" name="label_new_pwd">
+               <property name="text">
+                <string>新密码：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
               </widget>
              </item>
              <item>
               <widget class="QLineEdit" name="new_pwd_input">
-               <property name="echoMode"><enum>QLineEdit::Password</enum></property>
-               <property name="placeholderText"><string>请输入新密码</string></property>
+               <property name="echoMode">
+                <enum>QLineEdit::Password</enum>
+               </property>
+               <property name="placeholderText">
+                <string>请输入新密码</string>
+               </property>
               </widget>
              </item>
             </layout>
@@ -509,15 +948,23 @@
            <item>
             <layout class="QHBoxLayout">
              <item>
-              <widget class="QLabel">
-               <property name="text"><string>确认新密码：</string></property>
-               <property name="minimumWidth"><number>90</number></property>
+              <widget class="QLabel" name="label_confirm_pwd">
+               <property name="text">
+                <string>确认新密码：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
               </widget>
              </item>
              <item>
               <widget class="QLineEdit" name="confirm_pwd_input">
-               <property name="echoMode"><enum>QLineEdit::Password</enum></property>
-               <property name="placeholderText"><string>再次输入新密码</string></property>
+               <property name="echoMode">
+                <enum>QLineEdit::Password</enum>
+               </property>
+               <property name="placeholderText">
+                <string>再次输入新密码</string>
+               </property>
               </widget>
              </item>
             </layout>
@@ -525,11 +972,29 @@
            <item>
             <layout class="QHBoxLayout">
              <item>
-              <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+              <spacer name="horizontalSpacer_sec1">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
              </item>
              <item>
               <widget class="QPushButton" name="btn_change_pwd">
-               <property name="text"><string>修改密码</string></property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>38</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>修改密码</string>
+               </property>
               </widget>
              </item>
             </layout>
@@ -537,48 +1002,92 @@
           </layout>
          </widget>
         </item>
-        <!-- 密保问题 -->
         <item>
          <widget class="QGroupBox" name="groupBox_sec">
-          <property name="title"><string>密保问题</string></property>
+          <property name="title">
+           <string>密保问题</string>
+          </property>
           <layout class="QVBoxLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
            <item>
             <layout class="QHBoxLayout">
              <item>
-              <widget class="QLabel">
-               <property name="text"><string>密保问题：</string></property>
-               <property name="minimumWidth"><number>90</number></property>
+              <widget class="QLabel" name="label_sec_q">
+               <property name="text">
+                <string>密保问题：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
               </widget>
              </item>
              <item>
               <widget class="QLabel" name="value_sec_question">
-               <property name="text"><string>（未设置）</string></property>
+               <property name="text">
+                <string>（未设置）</string>
+               </property>
               </widget>
              </item>
              <item>
-              <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+              <spacer name="horizontalSpacer_sec2">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
              </item>
             </layout>
            </item>
            <item>
             <layout class="QHBoxLayout">
              <item>
-              <widget class="QLabel">
-               <property name="text"><string>密保答案：</string></property>
-               <property name="minimumWidth"><number>90</number></property>
+              <widget class="QLabel" name="label_sec_a">
+               <property name="text">
+                <string>密保答案：</string>
+               </property>
+               <property name="minimumWidth">
+                <number>90</number>
+               </property>
               </widget>
              </item>
              <item>
               <widget class="QLabel" name="value_sec_answer">
-               <property name="text"><string>（未设置）</string></property>
+               <property name="text">
+                <string>（未设置）</string>
+               </property>
               </widget>
              </item>
              <item>
-              <spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+              <spacer name="horizontalSpacer_sec3">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
              </item>
              <item>
               <widget class="QPushButton" name="btn_edit_security">
-               <property name="text"><string>编辑密保</string></property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>38</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>编辑密保</string>
+               </property>
               </widget>
              </item>
             </layout>
@@ -587,8 +1096,16 @@
          </widget>
         </item>
         <item>
-         <spacer>
-          <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <spacer name="verticalSpacer_sec">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
          </spacer>
         </item>
        </layout>
@@ -599,4 +1116,6 @@
    </layout>
   </widget>
  </widget>
+ <resources/>
+ <connections/>
 </ui>
