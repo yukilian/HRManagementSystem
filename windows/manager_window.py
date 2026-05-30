@@ -105,7 +105,7 @@ class ManagerWindow(EmployeeWindow):
     # ══════════════════════════════════════════════════════
 
     def _fetch_dept_emp(self, keyword=''):
-        """查询本部门职员及其最新月份实发工资（使用 View_Salary_Detail 视图简化）"""
+        """查询本部门职员及其最新月份实发工资（复用一：界面明细展示，使用 View_Salary_Detail 视图）"""
         sql = """
             SELECT e.EmpID, e.EmpName, e.Gender,
                    v.SalaryMonth,
@@ -179,7 +179,7 @@ class ManagerWindow(EmployeeWindow):
             return '未知部门'
 
     def print_payroll(self):
-        """打印工资发放表：每位职员一行，包含各项明细"""
+        """打印工资发放表：每位职员一行（复用二：明细导出，调用 View_Salary_Detail 视图）"""
         if not PANDAS_OK:
             QMessageBox.warning(self, '提示', '请先安装 pandas 和 openpyxl：\npip install pandas openpyxl')
             return
@@ -187,15 +187,14 @@ class ManagerWindow(EmployeeWindow):
         try:
             rows = db.execute_query("""
                 SELECT e.EmpID, e.EmpName, e.Gender, e.Position,
-                       s.SalaryMonth, s.BaseSalary, s.Allowance,
-                       s.Tax, s.Insurance, s.HousingFund,
-                       s.WaterFee, s.GasFee, s.RentFee, s.UnionFee,
-                       (s.BaseSalary + s.Allowance - s.Tax - s.Insurance - s.HousingFund
-                        - s.WaterFee - s.GasFee - s.RentFee - s.UnionFee) AS NetSalary
-                FROM Employee e
-                JOIN Salary s ON e.EmpID = s.EmpID
+                       v.SalaryMonth, v.BaseSalary, v.Allowance,
+                       v.Tax, v.Insurance, v.HousingFund,
+                       v.WaterFee, v.GasFee, v.RentFee, v.UnionFee,
+                       v.NetSalary
+                FROM View_Salary_Detail v
+                JOIN Employee e ON e.EmpID=v.EmpID
                 WHERE e.DeptID = ?
-                ORDER BY s.SalaryMonth DESC, e.EmpID
+                ORDER BY v.SalaryMonth DESC, e.EmpID
             """, (self.dept_id,))
         except Exception as e:
             QMessageBox.critical(self, '错误', str(e)); return
@@ -223,26 +222,26 @@ class ManagerWindow(EmployeeWindow):
             QMessageBox.critical(self, '导出失败', str(e))
 
     def print_summary(self):
-        """打印工资汇总表：按月份汇总"""
+        """打印工资汇总表：按月份汇总（复用三：聚合统计，基于 View_Salary_Detail 视图进行二次 Group By 聚合）"""
         if not PANDAS_OK:
             QMessageBox.warning(self, '提示', '请先安装 pandas 和 openpyxl：\npip install pandas openpyxl')
             return
 
         try:
+            # 💡 已修正原代码中的别名绑定错误（将不正确的 s. 统一修正为对应的 v.）
             rows = db.execute_query("""
-                SELECT s.SalaryMonth,
+                SELECT v.SalaryMonth,
                        COUNT(e.EmpID) AS HeadCount,
-                       SUM(s.BaseSalary) AS TotalBase,
-                       SUM(s.Allowance) AS TotalAllow,
-                       SUM(s.Tax + s.Insurance + s.HousingFund +
-                           s.WaterFee + s.GasFee + s.RentFee + s.UnionFee) AS TotalDeduct,
-                       SUM(s.BaseSalary + s.Allowance - s.Tax - s.Insurance - s.HousingFund
-                           - s.WaterFee - s.GasFee - s.RentFee - s.UnionFee) AS TotalNet
-                FROM Salary s
-                JOIN Employee e ON s.EmpID = e.EmpID
+                       SUM(v.BaseSalary) AS TotalBase,
+                       SUM(v.Allowance) AS TotalAllow,
+                       SUM(v.Tax + v.Insurance + v.HousingFund +
+                           v.WaterFee + v.GasFee + v.RentFee + v.UnionFee) AS TotalDeduct,
+                       SUM(v.NetSalary) AS TotalNet
+                FROM View_Salary_Detail v
+                JOIN Employee e ON v.EmpID = e.EmpID
                 WHERE e.DeptID = ?
-                GROUP BY s.SalaryMonth
-                ORDER BY s.SalaryMonth DESC
+                GROUP BY v.SalaryMonth
+                ORDER BY v.SalaryMonth DESC
             """, (self.dept_id,))
         except Exception as e:
             QMessageBox.critical(self, '错误', str(e)); return
