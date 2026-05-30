@@ -105,21 +105,22 @@ class ManagerWindow(EmployeeWindow):
     # ══════════════════════════════════════════════════════
 
     def _fetch_dept_emp(self, keyword=''):
-        """查询本部门职员及其最新月份实发工资"""
+        """查询本部门职员及其最新月份实发工资（使用 View_Salary_Detail 视图简化）"""
         sql = """
             SELECT e.EmpID, e.EmpName, e.Gender,
-                   s.SalaryMonth,
-                   s.BaseSalary, s.Allowance, s.Tax, s.Insurance, s.HousingFund,
-                   s.WaterFee, s.GasFee, s.RentFee, s.UnionFee,
-                   (s.BaseSalary + s.Allowance - s.Tax - s.Insurance - s.HousingFund
-                    - s.WaterFee - s.GasFee - s.RentFee - s.UnionFee) AS NetSalary
-        FROM Employee e
-        LEFT JOIN Salary s ON e.EmpID = s.EmpID
-            AND s.SalaryMonth = (
-                SELECT MAX(s2.SalaryMonth) FROM Salary s2 WHERE s2.EmpID = e.EmpID
-            )
-        WHERE e.DeptID = ? AND e.EmpName LIKE ?
-        ORDER BY e.EmpID
+                   v.SalaryMonth,
+                   v.BaseSalary, v.Allowance, v.Tax, v.Insurance, v.HousingFund,
+                   v.WaterFee, v.GasFee, v.RentFee, v.UnionFee,
+                   v.NetSalary
+            FROM Employee e
+            LEFT JOIN View_Salary_Detail v ON e.EmpID = v.EmpID
+                AND v.SalaryMonth = (
+                    SELECT MAX(v2.SalaryMonth) 
+                    FROM View_Salary_Detail v2 
+                    WHERE v2.EmpID = e.EmpID
+                )
+            WHERE e.DeptID = ? AND e.EmpName LIKE ?
+            ORDER BY e.EmpID
         """
         return db.execute_query(sql, (self.dept_id, f'%{keyword}%'))
 
