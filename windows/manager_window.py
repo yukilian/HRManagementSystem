@@ -3,7 +3,6 @@ from PyQt6.QtWidgets import (
     QPushButton, QVBoxLayout, QHBoxLayout,
     QWidget, QDialogButtonBox, QFormLayout, QLabel
 )
-
 from PyQt6.QtCore import Qt
 from PyQt6.uic import loadUi
 import db
@@ -109,19 +108,18 @@ class ManagerWindow(EmployeeWindow):
         """查询本部门职员及其最新月份实发工资"""
         sql = """
             SELECT e.EmpID, e.EmpName, e.Gender,
-                   v.SalaryMonth,
-                   v.BaseSalary, v.Allowance, v.Tax, v.Insurance, v.HousingFund,
-                   v.WaterFee, v.GasFee, v.RentFee, v.UnionFee,
-                   v.NetSalary
-            FROM Employee e
-            LEFT JOIN View_Salary_Detail v ON e.EmpID = v.EmpID
-                AND v.SalaryMonth = (
-                    SELECT MAX(v2.SalaryMonth) 
-                    FROM View_Salary_Detail v2 
-                    WHERE v2.EmpID = e.EmpID
-                )
-            WHERE e.DeptID = ? AND e.EmpName LIKE ?
-            ORDER BY e.EmpID
+                   s.SalaryMonth,
+                   s.BaseSalary, s.Allowance, s.Tax, s.Insurance, s.HousingFund,
+                   s.WaterFee, s.GasFee, s.RentFee, s.UnionFee,
+                   (s.BaseSalary + s.Allowance - s.Tax - s.Insurance - s.HousingFund
+                    - s.WaterFee - s.GasFee - s.RentFee - s.UnionFee) AS NetSalary
+        FROM Employee e
+        LEFT JOIN Salary s ON e.EmpID = s.EmpID
+            AND s.SalaryMonth = (
+                SELECT MAX(s2.SalaryMonth) FROM Salary s2 WHERE s2.EmpID = e.EmpID
+            )
+        WHERE e.DeptID = ? AND e.EmpName LIKE ?
+        ORDER BY e.EmpID
         """
         return db.execute_query(sql, (self.dept_id, f'%{keyword}%'))
 
@@ -142,20 +140,16 @@ class ManagerWindow(EmployeeWindow):
 
     def _render_dept_table(self, rows):
         t = self.dept_emp_table
-        t.setRowCount(len(rows)+1)
+        t.setRowCount(len(rows))
 
         t.setColumnCount(5)
         t.setHorizontalHeaderLabels(['职员编号', '姓名', '性别', '实发工资', '工资详情'])
 
         self._dept_rows = rows   # 供打印使用
 
-        total_salary=0.0
-        count=len(rows)
-
         for i, r in enumerate(rows):
             emp_id, name, gender = r[0], r[1], r[2]
             net = r[13] if r[13] is not None else 0.0
-            total_salary+=net;
 
             set_table_row(t, i, [emp_id, name, gender or '', f'{net:.2f}'])
 
@@ -170,7 +164,6 @@ class ManagerWindow(EmployeeWindow):
             btn_detail.clicked.connect(lambda _, rd=row_data: SalaryDetailDialog(self, rd).exec())
             lay.addWidget(btn_detail)
             t.setCellWidget(i, 4, cell)
-
 
         t.resizeColumnsToContents()
 
