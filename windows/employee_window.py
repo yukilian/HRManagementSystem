@@ -93,11 +93,13 @@ class SecurityEditDialog(QDialog):
         new = self.new_answer_input.text().strip()
         question = self.question_input.text().strip()
 
-        if self._current_answer and old != self._current_answer:
+        # 数据库存的是哈希值，需要对输入的原答案哈希后再比对
+        if self._current_answer and db.hash_password(old) != self._current_answer:
             return None, '原答案不正确！'
         if not question or not new:
             return None, '密保问题和新答案不能为空！'
-        return {'question': question, 'answer': new}, None
+        # 返回哈希后的新答案
+        return {'question': question, 'answer': db.hash_password(new)}, None
 
 
 # 弹窗：工资详情
@@ -360,7 +362,8 @@ class EmployeeWindow(QMainWindow):
             return
         if row:
             self.value_sec_question.setText(row[0] or '（未设置）')
-            self.value_sec_answer.setText(row[1] or '（未设置）')
+            # 答案是哈希值，不显示原文，只提示是否已设置
+            self.value_sec_answer.setText('******' if row[1] else '（未设置）')
 
     def change_password(self):
         old = self.old_pwd_input.text().strip()
@@ -376,9 +379,10 @@ class EmployeeWindow(QMainWindow):
 
         try:
             row = db.execute_one("SELECT Password FROM UserAccount WHERE UserID=?", (self.user_id,))
-            if not row or row[0] != old:
+            if not row or row[0] != db.hash_password(old):
                 QMessageBox.warning(self, '错误', '当前密码不正确！'); return
-            db.execute_non_query("UPDATE UserAccount SET Password=? WHERE UserID=?", (new, self.user_id))
+            db.execute_non_query("UPDATE UserAccount SET Password=? WHERE UserID=?",
+                                 (db.hash_password(new), self.user_id))
             QMessageBox.information(self, '成功', '密码修改成功！')
             self.old_pwd_input.clear()
             self.new_pwd_input.clear()

@@ -733,7 +733,7 @@ class AdminWindow(QMainWindow):
     def _fetch_att(self, keyword='', status_filter='全部状态'):
         status_clause = "" if status_filter == '全部状态' else "AND a.Status = ?"
         sql = f"""
-            SELECT a.AttendentID, e.EmpID, e.EmpName, d.DeptName,
+            SELECT a.AttendanceID , e.EmpID, e.EmpName, d.DeptName,
                    a.WorkDate, a.Type, a.Reason, a.Status
             FROM Attendance a
             JOIN Employee e ON a.EmpID = e.EmpID
@@ -786,7 +786,7 @@ class AdminWindow(QMainWindow):
             return
         new_status = dlg.get_status()
         try:
-            db.execute_non_query("UPDATE Attendance SET Status=? WHERE AttendentID=?",
+            db.execute_non_query("UPDATE Attendance SET Status=? WHERE AttendanceID =?",
                                  (new_status, att_id))
             self.load_att()
         except Exception as e:
@@ -829,7 +829,7 @@ class AdminWindow(QMainWindow):
         if reply != QMessageBox.StandardButton.Yes:
             return
         try:
-            db.execute_non_query("DELETE FROM Attendance WHERE AttendentID=?", (att_id,))
+            db.execute_non_query("DELETE FROM Attendance WHERE AttendanceID =?", (att_id,))
             self.load_att()
         except Exception as e:
             QMessageBox.critical(self, '错误', str(e))

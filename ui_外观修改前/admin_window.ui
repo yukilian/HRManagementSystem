@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AdminWindow</class>
+ <widget class="QMainWindow" name="AdminWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>人事管理系统 - 管理员</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QVBoxLayout" name="sidebarLayout">
+      <item>
+       <widget class="QLabel" name="welcome_label">
+        <property name="text">
+         <string>你好，管理员</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_dept">
+        <property name="text">
+         <string>部门管理</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_emp">
+        <property name="text">
+         <string>职员管理</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_salary">
+        <property name="text">
+         <string>工资录入</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_attendance">
+        <property name="text">
+         <string>考勤管理</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>0</width>
+          <height>0</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_logout">
+        <property name="text">
+         <string>退出登录</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      
+      <!-- Page 0: 部门管理 -->
+      <widget class="QWidget" name="page_dept">
+       <layout class="QVBoxLayout" name="deptLayout">
+        <item>
+         <widget class="QLabel" name="label_dept_title">
+          <property name="text">
+           <string>部门管理</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="dept_table">
+          <property name="columnCount">
+           <number>3</number>
+          </property>
+          <attribute name="horizontalHeaderLabel">
+           <string>部门名称</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>人数</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>操作</string>
+          </attribute>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_dept">
+          <property name="text">
+           <string>+ 新增部门</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+      <!-- Page 1: 职员管理 -->
+      <widget class="QWidget" name="page_emp">
+       <layout class="QVBoxLayout" name="empLayout">
+        <item>
+         <widget class="QLabel" name="label_emp_title">
+          <property name="text">
+           <string>职员管理</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="empSearchLayout">
+          <item>
+           <widget class="QLineEdit" name="emp_search_input">
+            <property name="placeholderText">
+             <string>请输入姓名进行搜索...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_emp_search">
+            <property name="text">
+             <string>搜索</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_emp_reset">
+            <property name="text">
+             <string>重置</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_emp">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="emp_table">
+          <property name="columnCount">
+           <number>5</number>
+          </property>
+          <attribute name="horizontalHeaderLabel">
+           <string>职员编号</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>姓名</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>性别</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>部门</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>操作</string>
+          </attribute>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_emp">
+          <property name="text">
+           <string>+ 新增职员</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+      <!-- Page 2: 工资录入 -->
+      <widget class="QWidget" name="page_salary">
+       <layout class="QVBoxLayout" name="salaryLayout">
+        <item>
+         <widget class="QLabel" name="label_salary_title">
+          <property name="text">
+           <string>工资录入</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="salarySearchLayout">
+          <item>
+           <widget class="QLabel" name="lbl_sal_kw">
+            <property name="text">
+             <string>姓名：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="salary_search_input">
+            <property name="placeholderText">
+             <string>请输入姓名...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_sal_month">
+            <property name="text">
+             <string>月份：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="salary_month_input">
+            <property name="placeholderText">
+             <string>如：202605</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_salary_search">
+            <property name="text">
+             <string>搜索</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="salary_table">
+          <property name="columnCount">
+           <number>6</number>
+          </property>
+          <attribute name="horizontalHeaderLabel">
+           <string>职员编号</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>姓名</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>部门</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>月份</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>实发工资</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>操作</string>
+          </attribute>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_salary">
+          <property name="text">
+           <string>+ 工资录入</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+      <!-- Page 3: 考勤管理 -->
+      <widget class="QWidget" name="page_attendance">
+       <layout class="QVBoxLayout" name="attendanceLayout">
+        <item>
+         <widget class="QLabel" name="label_att_title">
+          <property name="text">
+           <string>考勤管理</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="attSearchLayout">
+          <item>
+           <widget class="QLineEdit" name="att_search_input">
+            <property name="placeholderText">
+             <string>请输入姓名...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="att_status_filter">
+            <item>
+             <property name="text">
+              <string>全部状态</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>待审核</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>已通过</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>已驳回</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_att_search">
+            <property name="text">
+             <string>搜索</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="att_table">
+          <property name="columnCount">
+           <number>8</number>
+          </property>
+          <attribute name="horizontalHeaderLabel">
+           <string>职员编号</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>姓名</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>部门</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>日期</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>类型</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>事由</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>审核状态</string>
+          </attribute>
+          <attribute name="horizontalHeaderLabel">
+           <string>操作</string>
+          </attribute>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_add_att">
+          <property name="text">
+           <string>+ 新增考勤记录</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

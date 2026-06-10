@@ -107,12 +107,12 @@ class ForgetPasswordWindow(QDialog):
         self._user_password=None
 
     def check_account(self):
-        username=self.account_input.text().strip()
+        username = self.account_input.text().strip()
         if not username:
             QMessageBox.warning(self, '提示', '请输入账号！')
             return
         try:
-            row=db.execute_one(
+            row = db.execute_one(
                 "SELECT Password, SecurityQuestion, SecurityAnswer FROM UserAccount WHERE Username = ?",
                 (username,)
             )
@@ -124,7 +124,7 @@ class ForgetPasswordWindow(QDialog):
             QMessageBox.warning(self, '账号不存在', f'账号 "{username}" 不存在！')
             return
 
-        self._user_password=row[0]
+        self._user_password = row[0]
         sec_question = row[1]
         self._correct_answer = row[2]
 
@@ -132,32 +132,45 @@ class ForgetPasswordWindow(QDialog):
             QMessageBox.information(self, '提示', '该账号未设置密保问题，请联系管理员重置密码。')
             return
 
-        self.question_lable.setText(f'密保问题{sec_question}')
+        self.question_label.setText(f'密保问题：{sec_question}')  # ✅ 修复拼写
         self.question_label.show()
         self.answer_input.clear()
         self.answer_input.show()
         self.submit_answer_btn.show()
         self.result_label.hide()
-        self.account_input.setEnabled(False)#禁止修改账号
+        self.account_input.setEnabled(False)
         self.check_account_btn.setEnabled(False)
 
     def check_answer(self):
-        answer=self.answer_input.text().strip()
+        answer = self.answer_input.text().strip()
         if not answer:
-            QMessageBox.warning(self,'提示','请输入密保答案！')
+            QMessageBox.warning(self, '提示', '请输入密保答案！')
             return
 
-        if answer==self._correct_answer:
+        if db.hash_password(answer) == self._correct_answer:
+            # 重置密码为123456
+            try:
+                db.execute_non_query(
+                    "UPDATE UserAccount SET Password=? WHERE Username=?",
+                    (db.hash_password('123456'), self.account_input.text().strip())
+                )
+            except Exception as e:
+                QMessageBox.critical(self, '错误', f'密码重置失败：{str(e)}')
+                return
+
             self.result_label.setStyleSheet('color: green; font-weight: bold;')
             self.result_label.setText('答案正确！')
             self.result_label.show()
-            QMessageBox.information(self, '找回成功', f'您的密码是：{self._user_password}\n\n建议登录后尽快修改密码。')
+            QMessageBox.information(self, '找回成功',
+                                    '验证成功！\n\n您的密码已重置为：123456\n请登录后尽快修改密码。')
         else:
             self.result_label.setStyleSheet('color: red; font-weight: bold;')
             self.result_label.setText('回答错误，请重试！')
             self.result_label.show()
             self.answer_input.clear()
             self.answer_input.setFocus()
+
+
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)

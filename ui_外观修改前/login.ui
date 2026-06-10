@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginWindow</class>
+ <widget class="QMainWindow" name="LoginWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>420</width>
+    <height>360</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>人事管理系统 - 登录</string>
+  </property>
+  <property name="styleSheet">
+   <string>/* 全局主窗口背景 */
+QMainWindow {
+    background-color: #f1f5f9;
+}
+
+/* 中央面板 - 增加微立体质感 (边缘高光与实体渐变) */
+#centralwidget {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, 
+                                stop: 0 #ffffff, 
+                                stop: 0.2 #f8fafc, 
+                                stop: 1 #e2e8f0);
+    border: 1px solid #cbd5e0;
+    /* 顶部白色微光边缘，模拟上方光源产生的物理高光 */
+    border-top: 2px solid #ffffff; 
+    border-radius: 12px;
+}
+
+/* 标题 - 现代科技深色调 */
+#label_title {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    background: transparent;
+    margin-bottom: 8px;
+}
+
+/* 输入栏标签 */
+QLabel {
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #475569;
+    font-weight: bold;
+}
+
+/* 输入框 - 拟物凹陷(Inset)阴影效果 */
+QLineEdit {
+    border: 1px solid #cbd5e0;
+    border-top: 2px solid #94a3b8; /* 顶部暗边，模拟向内微凹的阴影 */
+    border-radius: 8px;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+}
+
+QLineEdit:hover {
+    border-color: #3b82f6;
+    border-top-color: #2563eb;
+}
+
+QLineEdit:focus {
+    border: 2px solid #3b82f6;
+    background-color: #f8fafc;
+}
+
+/* 登录按钮 - 实体3D物理按键效果 */
+QPushButton#login_btn {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, 
+                                stop: 0 #3b82f6, 
+                                stop: 1 #1d4ed8);
+    color: #ffffff;
+    border-top: 1px solid #93c5fd;   /* 顶部高光边缘 */
+    border-left: 1px solid #3b82f6;
+    border-right: 1px solid #3b82f6;
+    border-bottom: 4px solid #1e3a8a; /* 底部深色厚度，形成实体按钮质感 */
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    padding: 10px 0px;
+    margin-top: 12px;
+}
+
+QPushButton#login_btn:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, 
+                                stop: 0 #60a5fa, 
+                                stop: 1 #2563eb);
+    border-bottom: 4px solid #1d4ed8;
+}
+
+/* 点击时：厚度变薄，按钮物理下移，模拟真实物理反馈 */
+QPushButton#login_btn:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, 
+                                stop: 0 #1d4ed8, 
+                                stop: 1 #1e3a8a);
+    border-bottom: 1px solid #172554;
+    margin-top: 15px; /* 下移3px，与减少的3px底边厚度完美补偿，保持整体结构不动 */
+}
+
+/* 忘记密码按钮 */
+QPushButton#forget_pass_btn {
+    color: #64748b;
+    font-size: 12px;
+    font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    border: none;
+    background: transparent;
+    margin-top: 6px;
+}
+
+QPushButton#forget_pass_btn:hover {
+    color: #3b82f6;
+    text-decoration: underline;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>18</number>
+    </property>
+    <property name="leftMargin">
+     <number>40</number>
+    </property>
+    <property name="topMargin">
+     <number>40</number>
+    </property>
+    <property name="rightMargin">
+     <number>40</number>
+    </property>
+    <property name="bottomMargin">
+     <number>35</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="label_title">
+      <property name="text">
+       <string>人事管理系统</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_user">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="label_user">
+        <property name="text">
+         <string>账号：</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="username_input">
+        <property name="placeholderText">
+         <string>请输入账号</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_pass">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="label_pass">
+        <property name="text">
+         <string>密码：</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="password_input">
+        <property name="echoMode">
+         <enum>QLineEdit::Password</enum>
+        </property>
+        <property name="placeholderText">
+         <string>请输入密码</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QPushButton" name="login_btn">
+      <property name="text">
+       <string>登录</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="forget_pass_btn">
+      <property name="text">
+       <string>忘记密码？</string>
+      </property>
+      <property name="flat">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>
